@@ -1,11 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>	<!DOCTYPE html>
+<html>
+	<html lang="en">
 <head>
-			<link href="publication-web-resources/css/main.css" rel="stylesheet" type="text/css">
-		</link>
-		<script src="publication-web-resources/script/main.js" type="text/javascript">
-		</script>
-  <meta charset="UTF-8">
+	<link href="publication-web-resources/css/main.css" rel="stylesheet" type="text/css"></link>
+	<link href="publication-web-resources/css/main.css" rel="stylesheet" type="text/css"></link>
+	<script src="publication-web-resources/script/main.js" type="text/javascript">	
+	<script src="publication-web-resources/script/main.js" type="text/javascript">
+</script>	
+</script>
+	
+</head>	<meta charset="UTF-8">
+		 <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Auto & Manual Page Transitions</title>
   <style>
@@ -64,70 +69,4 @@
     .next { right: 20px; }
   </style>
 </head>
-<body>
-
-  <!-- Pages / Slides -->
-  <div class="page active">
-    <h1>Page 1</h1>
-    <p>Transitions automatically every 5 seconds, or use the arrows.</p>
-  </div>
-
-  <div class="page">
-    <h1>Page 2</h1>
-    <p>You can also use the Left and Right keys on your keyboard.</p>
-  </div>
-
-  <div class="page">
-    <h1>Page 3</h1>
-    <p>Clicking an arrow resets the 5-second countdown.</p>
-  </div>
-
-  <!-- Navigation Arrows -->
-  <button class="nav-btn prev" onclick="changePage(-1)" aria-label="Previous page">&#10094;</button>
-  <button class="nav-btn next" onclick="changePage(1)" aria-label="Next page">&#10095;</button>
-
-  <script>
-    const pages = document.querySelectorAll('.page');
-    const intervalTime = 5000; // Time in milliseconds (5000 = 5 seconds)
-    let currentIndex = 0;
-    let autoPlayTimer;
-
-    function showPage(index) {
-      // Remove active class from current page
-      pages[currentIndex].classList.remove('active');
-
-      // Wrap around cleanly if going past the first or last page
-      currentIndex = (index + pages.length) % pages.length;
-
-      // Add active class to new page
-      pages[currentIndex].classList.add('active');
-    }
-
-    function changePage(step) {
-      showPage(currentIndex + step);
-      resetTimer(); // Prevent immediate auto-skip after manual click
-    }
-
-    function startTimer() {
-      autoPlayTimer = setInterval(() => {
-        showPage(currentIndex + 1);
-      }, intervalTime);
-    }
-
-    function resetTimer() {
-      clearInterval(autoPlayTimer);
-      startTimer();
-    }
-
-    // Keyboard Left/Right Arrow Support
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') changePage(-1);
-      if (e.key === 'ArrowRight') changePage(1);
-    });
-
-    // Start automatic transitions on load
-    startTimer();
-  </script>
-
-</body>
-</html>
+</body>	
